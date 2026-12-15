@@ -22,3 +22,19 @@ jobs:
 
       - name: Build and test
         run: xvfb-run -a -s "-screen 0 1920x1080x24" ./mvnw -B verify
+
+      - name: Build application and fat JAR 
+        run: mvn --batch-mode --no-transfer-progress clean package 
+ 
+      - name: Verify fat JAR exists 
+        run: | 
+          test -f target/segundoMAven-1.0-all.jar 
+          ls -lh target/segundoMAven-1.0-all.jar 
+ 
+      - name: Upload fat JAR 
+        uses: actions/upload-artifact@v4 
+        with: 
+          name: segundoMAven-1.0-fat-jar
+          path: target/segundoMAven-1.0-all.jar 
+          if-no-files-found: error 
+          retention-days: 7
